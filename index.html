@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Novella — Self-hosted EPUB manager</title>
+	<meta name="description" content="A minimalistic, self-hosted EPUB library and web reader written in Odin with SQLite.">
+	<link rel="icon" type="image/png" href="assets/icon.png">
+	<link rel="icon" type="image/x-icon" href="favicon.ico">
+	<link rel="apple-touch-icon" href="assets/icon.png">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<main>
+		<header class="site-header">
+			<a class="site-brand" href="#top" aria-label="Novella home">
+				<img class="site-logo" src="assets/logo.png" alt="Novella">
+			</a>
+			<nav class="site-nav" aria-label="Primary">
+				<a href="#features">Features</a>
+				<a href="#install">Install</a>
+				<a href="https://github.com/Aronicu/novella" target="_blank" rel="noopener">GitHub</a>
+				<a class="nav-primary" href="https://github.com/Aronicu/novella/releases" target="_blank" rel="noopener">Download</a>
+			</nav>
+		</header>
+
+		<section id="top" class="hero">
+			<h1>A self-hosted EPUB manager.</h1>
+			<p class="hero-lead">
+				Point it at a folder of <code>.epub</code> files, run a single binary, and read in any browser. Written in Odin with SQLite.
+			</p>
+			<div class="hero-actions">
+				<a class="btn btn-primary" href="https://github.com/Aronicu/novella/releases/latest/download/novella.exe">Download for Windows</a>
+				<a class="btn" href="#install" data-jump-install="docker">Run with Docker</a>
+				<a class="btn btn-ghost" href="https://github.com/Aronicu/novella" target="_blank" rel="noopener">View source</a>
+			</div>
+		</section>
+
+		<section class="preview-section" aria-label="Interface preview">
+			<div class="section-bar">
+				<h2>Interface</h2>
+				<div class="segmented" role="tablist" aria-label="Preview view">
+					<button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-preview-tab="library">Library</button>
+					<button type="button" class="seg-btn" role="tab" aria-selected="false" data-preview-tab="series">Series</button>
+					<button type="button" class="seg-btn" role="tab" aria-selected="false" data-preview-tab="reader">Reader</button>
+				</div>
+			</div>
+
+			<div class="app-frame">
+				<div class="app-chrome">
+					<div class="app-dots" aria-hidden="true">
+						<span></span>
+						<span></span>
+						<span></span>
+					</div>
+					<span class="app-url" id="preview-url">localhost:3000/</span>
+				</div>
+
+				<div class="app-body">
+					<div class="mock-header">
+						<span class="mock-brand">
+							<img src="assets/logo.png" alt="">
+						</span>
+						<span class="mock-nav">
+							<span>History</span>
+							<span>Admin</span>
+							<span>Profile</span>
+						</span>
+					</div>
+
+					<div class="preview-pane is-active" data-preview-pane="library">
+						<div class="mock-grid">
+							<button type="button" class="mock-card" data-open-preview="series">
+								<div class="mock-cover cover-mauve">
+									<span class="cover-author">H. G. Wells</span>
+									<span class="cover-title">The Time Machine</span>
+								</div>
+								<div class="mock-card-body">
+									<h3>The Time Machine</h3>
+									<p>H. G. Wells</p>
+									<p class="mock-count">2 volumes</p>
+								</div>
+							</button>
+
+							<button type="button" class="mock-card" data-open-preview="reader">
+								<div class="mock-cover cover-lavender">
+									<span class="cover-author">Mary Shelley</span>
+									<span class="cover-title">Frankenstein</span>
+								</div>
+								<div class="mock-card-body">
+									<h3>Frankenstein</h3>
+									<p>Mary Shelley</p>
+									<p class="mock-count">1 volume</p>
+								</div>
+							</button>
+
+							<button type="button" class="mock-card" data-open-preview="series">
+								<div class="mock-cover cover-teal">
+									<span class="cover-author">Homer</span>
+									<span class="cover-title">The Odyssey</span>
+								</div>
+								<div class="mock-card-body">
+									<h3>The Odyssey</h3>
+									<p>Homer</p>
+									<p class="mock-count">3 volumes</p>
+								</div>
+							</button>
+
+							<button type="button" class="mock-card" data-open-preview="reader">
+								<div class="mock-cover cover-peach">
+									<span class="cover-author">Marcus Aurelius</span>
+									<span class="cover-title">Meditations</span>
+								</div>
+								<div class="mock-card-body">
+									<h3>Meditations</h3>
+									<p>Marcus Aurelius</p>
+									<p class="mock-count">1 volume</p>
+								</div>
+							</button>
+						</div>
+					</div>
+
+					<div class="preview-pane" data-preview-pane="series">
+						<div class="mock-series-head">
+							<div class="mock-cover mock-cover-sm cover-mauve">
+								<span class="cover-author">H. G. Wells</span>
+								<span class="cover-title">The Time Machine</span>
+							</div>
+							<div class="mock-series-meta">
+								<h3>The Time Machine</h3>
+								<p>H. G. Wells</p>
+								<div class="mock-series-actions">
+									<button type="button" class="mock-pill mock-pill-accent" data-open-preview="reader">Continue Ch. 4</button>
+									<span class="mock-pill">Favorite</span>
+								</div>
+							</div>
+						</div>
+						<div class="mock-volume-list">
+							<div class="mock-volume">
+								<div class="mock-volume-head">
+									<span>Volume 01 — An Invention</span>
+									<span class="mock-progress">Chapter 4 / 12</span>
+								</div>
+								<ul class="mock-toc">
+									<li><button type="button" data-open-preview="reader">I. Introduction</button></li>
+									<li><button type="button" data-open-preview="reader">II. The Machine</button></li>
+									<li><button type="button" data-open-preview="reader">III. The Time Traveller Returns</button></li>
+									<li><button type="button" class="is-current" data-open-preview="reader">IV. Time Travelling</button></li>
+								</ul>
+							</div>
+							<div class="mock-volume">
+								<div class="mock-volume-head">
+									<span>Volume 02 — The Golden Age</span>
+									<span class="mock-progress">Unread</span>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="preview-pane" data-preview-pane="reader">
+						<div class="mock-reader-head">
+							<button type="button" class="mock-reader-series" data-open-preview="series">The Time Machine</button>
+							<p class="mock-reader-vol">Volume 01 — An Invention</p>
+							<h3>IV. Time Travelling</h3>
+							<div class="mock-reader-nav">
+								<span class="mock-rbtn">Previous</span>
+								<button type="button" class="mock-rbtn mock-rbtn-toc" id="mock-toc-toggle" aria-expanded="false">Contents</button>
+								<span class="mock-rbtn">Next</span>
+							</div>
+							<div class="mock-toc-drawer" id="mock-toc-drawer" hidden>
+								<ol>
+									<li>I. Introduction</li>
+									<li>II. The Machine</li>
+									<li>III. The Time Traveller Returns</li>
+									<li class="is-current">IV. Time Travelling</li>
+									<li>V. In the Golden Age</li>
+								</ol>
+							</div>
+						</div>
+						<article class="mock-reader-body">
+							<p>I told some of you last Thursday of the principles of the Time Machine, and showed you the actual thing itself, incomplete in the workshop. There it is now, a little travel-worn, truly; and one of the ivory bars is cracked, and a brass rail bent; but the rest of it's sound enough.</p>
+							<p>I took the starting lever in one hand and the stopping one in the other, pressed the first, and almost immediately the second. I seemed to reel; I felt a nightmare sensation of falling; and, looking round, I saw the laboratory exactly as before.</p>
+						</article>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<hr>
+
+		<section id="features" class="section">
+			<h2>What it does</h2>
+			<div class="feature-grid">
+				<div class="feature-item">
+					<h3>Single binary</h3>
+					<p>Written in Odin with SQLite. Templates, stylesheets, and the EPUB 2/3 parser are built directly into the executable.</p>
+				</div>
+				<div class="feature-item">
+					<h3>Folder-based library</h3>
+					<p>Subdirectories inside <code>library/</code> become series; standalone <code>.epub</code> files work at the root. Covers and metadata are scanned automatically.</p>
+				</div>
+				<div class="feature-item">
+					<h3>Web reader</h3>
+					<p>Clean serif typography, chapter navigation, table of contents, reading progress tracking, history, and favorites.</p>
+				</div>
+				<div class="feature-item">
+					<h3>Accounts and uploads</h3>
+					<p>Multi-user login with optional sign-ups, private series, and browser-based EPUB uploads. The first registered user becomes admin.</p>
+				</div>
+				<div class="feature-item">
+					<h3>Tray app or headless server</h3>
+					<p>On Windows, double-click for the native installer and system tray. On Linux or Docker, run with <code>--server</code>.</p>
+				</div>
+				<div class="feature-item">
+					<h3>Public domain</h3>
+					<p>Released under The Unlicense. Your books stay on your disk in a plain SQLite database and ordinary folders.</p>
+				</div>
+			</div>
+		</section>
+
+		<hr>
+
+		<section id="layout" class="section">
+			<h2>Library and config</h2>
+			<div class="two-col">
+				<div>
+					<h3>Folder layout</h3>
+					<p class="muted">Group multi-volume series in folders or drop standalone books next to them.</p>
+					<div class="code-block">
+						<pre><code>library/
+├── Series Name/
+│   ├── Volume 01.epub
+│   └── Volume 02.epub
+└── Standalone Book.epub</code></pre>
+					</div>
+				</div>
+				<div>
+					<h3>novella.json</h3>
+					<p class="muted">Read from the executable directory. Paths can be relative or absolute.</p>
+					<div class="code-block has-copy">
+						<button type="button" class="copy-btn" data-copy-target="code-config">Copy</button>
+						<pre><code id="code-config">{
+  "port": 3000,
+  "bind_address": "0.0.0.0",
+  "library_dir": "library"
+}</code></pre>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<hr>
+
+		<section id="install" class="section">
+			<div class="section-bar">
+				<h2>Install</h2>
+				<div class="segmented" role="tablist" aria-label="Installation method">
+					<button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-install-tab="windows">Windows</button>
+					<button type="button" class="seg-btn" role="tab" aria-selected="false" data-install-tab="docker">Docker</button>
+					<button type="button" class="seg-btn" role="tab" aria-selected="false" data-install-tab="source">Source</button>
+				</div>
+			</div>
+
+			<div class="install-pane is-active" data-install-pane="windows">
+				<p>Download <a href="https://github.com/Aronicu/novella/releases/latest/download/novella.exe"><code>novella.exe</code></a> from <a href="https://github.com/Aronicu/novella/releases" target="_blank" rel="noopener">GitHub Releases</a> and run it.</p>
+				<ul class="plain-list">
+					<li>Double-clicking launches the installer (or runs directly with <code>--portable</code>) and opens the tray icon.</li>
+					<li>Right-click the tray icon to start or stop the server, open the web UI, scan the library, or edit settings.</li>
+				</ul>
+				<table class="flags-table">
+					<thead>
+						<tr>
+							<th>Flag</th>
+							<th>Behavior</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td><code>--server</code></td>
+							<td>Run the HTTP server without the tray UI</td>
+						</tr>
+						<tr>
+							<td><code>--scan</code></td>
+							<td>Scan <code>library_dir</code> into <code>novella.db</code> and exit</td>
+						</tr>
+						<tr>
+							<td><code>--portable</code></td>
+							<td>Skip the Windows installer and run from the current folder</td>
+						</tr>
+						<tr>
+							<td><code>--install</code></td>
+							<td>Force-launch the Windows installer</td>
+						</tr>
+						<tr>
+							<td><code>--uninstall</code></td>
+							<td>Remove the Windows installation (<code>--quiet</code> for silent)</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<div class="install-pane" data-install-pane="docker">
+				<p>Images are published to GitHub Container Registry at <code>ghcr.io/aronicu/novella:latest</code>.</p>
+				<div class="code-block has-copy">
+					<button type="button" class="copy-btn" data-copy-target="code-docker">Copy</button>
+					<pre><code id="code-docker">touch novella.db
+docker run -d \
+  -p 3000:3000 \
+  -v ./library:/app/library \
+  -v ./covers:/app/static/covers \
+  -v ./novella.db:/app/novella.db \
+  ghcr.io/aronicu/novella:latest</code></pre>
+				</div>
+				<p class="muted">Set <code>-e PORT=3000</code> if you want Novella to listen on a different port inside the container.</p>
+			</div>
+
+			<div class="install-pane" data-install-pane="source">
+				<p>Requires <a href="https://odin-lang.org/" target="_blank" rel="noopener">Odin</a> (nightly/master) and a C compiler for SQLite.</p>
+				<div class="source-stack">
+					<div>
+						<h3>Linux / macOS</h3>
+						<div class="code-block has-copy">
+							<button type="button" class="copy-btn" data-copy-target="code-unix">Copy</button>
+							<pre><code id="code-unix">cd sqlite3 &amp;&amp; sh ./build.sh &amp;&amp; cd ..
+odin build . -out:novella -o:speed
+./novella --server</code></pre>
+						</div>
+					</div>
+					<div>
+						<h3>Windows (MSVC)</h3>
+						<div class="code-block has-copy">
+							<button type="button" class="copy-btn" data-copy-target="code-win">Copy</button>
+							<pre><code id="code-win">sqlite3\build.bat
+build.bat release</code></pre>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<footer class="site-footer">
+			<span>Novella — public domain under <a href="https://github.com/Aronicu/novella/blob/main/LICENSE" target="_blank" rel="noopener">The Unlicense</a>.</span>
+			<nav class="footer-links" aria-label="Footer">
+				<a href="https://github.com/Aronicu/novella" target="_blank" rel="noopener">GitHub</a>
+				<a href="https://github.com/Aronicu/novella/releases" target="_blank" rel="noopener">Releases</a>
+				<a href="https://github.com/Aronicu/novella/blob/main/epub/README.md" target="_blank" rel="noopener">EPUB Parser</a>
+			</nav>
+		</footer>
+	</main>
+
+	<script src="script.js" defer></script>
+</body>
+</html>
