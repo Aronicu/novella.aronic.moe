@@ -1,3 +1,20 @@
+function setShowcaseTab(name) {
+	var tabs = document.querySelectorAll("[data-showcase-tab]");
+	var panes = document.querySelectorAll("[data-showcase-pane]");
+	var i;
+
+	for (i = 0; i < tabs.length; i++) {
+		var isMatch = tabs[i].getAttribute("data-showcase-tab") === name;
+		tabs[i].classList.toggle("is-active", isMatch);
+		tabs[i].setAttribute("aria-selected", isMatch ? "true" : "false");
+	}
+
+	for (i = 0; i < panes.length; i++) {
+		var paneMatch = panes[i].getAttribute("data-showcase-pane") === name;
+		panes[i].classList.toggle("is-active", paneMatch);
+	}
+}
+
 function setInstallTab(name) {
 	var tabs = document.querySelectorAll("[data-install-tab]");
 	var panes = document.querySelectorAll("[data-install-pane]");
@@ -38,10 +55,17 @@ function copyCode(button) {
 }
 
 function initSite() {
+	var showcaseTabs = document.querySelectorAll("[data-showcase-tab]");
 	var installTabs = document.querySelectorAll("[data-install-tab]");
 	var jumpLinks = document.querySelectorAll("[data-jump-install]");
 	var copyButtons = document.querySelectorAll("[data-copy-target]");
 	var i;
+
+	for (i = 0; i < showcaseTabs.length; i++) {
+		showcaseTabs[i].addEventListener("click", function () {
+			setShowcaseTab(this.getAttribute("data-showcase-tab"));
+		});
+	}
 
 	for (i = 0; i < installTabs.length; i++) {
 		installTabs[i].addEventListener("click", function () {

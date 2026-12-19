@@ -20,6 +20,7 @@
 				<img class="site-logo" src="assets/logo.png" alt="Novella">
 			</a>
 			<nav class="site-nav" aria-label="Primary">
+				<a href="#showcase">Showcase</a>
 				<a href="#features">Features</a>
 				<a href="#install">Install</a>
 				<a href="https://github.com/Aronicu/novella" target="_blank" rel="noopener">GitHub</a>
@@ -35,8 +36,46 @@
 			<div class="hero-actions">
 				<a class="btn btn-primary" href="https://github.com/Aronicu/novella/releases/latest/download/novella.exe">Download for Windows</a>
 				<a class="btn" href="#install" data-jump-install="docker">Run with Docker</a>
-				<a class="btn" href="https://novels.aronic.moe" target="_blank" rel="noopener">See the Demo</a>
 				<a class="btn btn-ghost" href="https://github.com/Aronicu/novella" target="_blank" rel="noopener">View source</a>
+			</div>
+		</section>
+
+		<hr>
+
+		<section id="showcase" class="section">
+			<div class="section-bar">
+				<h2>Showcase</h2>
+				<div class="segmented" role="tablist" aria-label="Showcase view">
+					<button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-showcase-tab="library">Library</button>
+					<button type="button" class="seg-btn" role="tab" aria-selected="false" data-showcase-tab="reader">Reader</button>
+				</div>
+			</div>
+
+			<div class="showcase-pane is-active" data-showcase-pane="library">
+				<div class="showcase-pair">
+					<figure class="showcase-frame showcase-lib-desktop">
+						<img src="assets/showcase-library-desktop.jpg" alt="Novella library on desktop showing continue reading cards and book covers">
+					</figure>
+					<figure class="showcase-frame showcase-lib-mobile">
+						<img src="assets/showcase-library-mobile.jpg" alt="Novella library on mobile">
+					</figure>
+				</div>
+			</div>
+
+			<div class="showcase-pane" data-showcase-pane="reader">
+				<div class="showcase-pair">
+					<figure class="showcase-frame showcase-reader-desktop">
+						<img src="assets/showcase-reader-desktop.jpg" alt="Novella web reader on desktop showing the table of contents and chapter text" loading="lazy">
+					</figure>
+					<figure class="showcase-frame showcase-reader-mobile">
+						<img src="assets/showcase-reader-mobile.jpg" alt="Novella web reader on mobile" loading="lazy">
+					</figure>
+				</div>
+			</div>
+
+			<div class="showcase-footer">
+				<p class="muted">Browse a live instance running with sample titles.</p>
+				<a class="btn btn-primary" href="https://novels.aronic.moe" target="_blank" rel="noopener">Try the live demo</a>
 			</div>
 		</section>
 

@@ -322,6 +322,84 @@ main {
 	color: var(--ctp-lavender);
 }
 
+.showcase-pane {
+	display: none;
+}
+
+.showcase-pane.is-active {
+	display: block;
+}
+
+.showcase-pair {
+	display: flex;
+	align-items: stretch;
+	gap: 1rem;
+}
+
+.showcase-frame {
+	margin: 0;
+	border-radius: 10px;
+	overflow: hidden;
+	border: 1px solid var(--ctp-surface1);
+	background-color: var(--ctp-mantle);
+}
+
+.showcase-frame img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.showcase-lib-desktop {
+	flex: 1.0324;
+}
+
+.showcase-lib-mobile {
+	flex: 0.5394;
+}
+
+.showcase-reader-desktop {
+	flex: 1.7785;
+}
+
+.showcase-reader-mobile {
+	flex: 0.5419;
+}
+
+.showcase-footer {
+	margin-top: 1.1rem;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	flex-wrap: wrap;
+}
+
+.showcase-footer .muted {
+	margin: 0;
+}
+
+@media (width <= 640px) {
+	.showcase-pair {
+		flex-direction: column;
+	}
+
+	.showcase-lib-desktop,
+	.showcase-reader-desktop {
+		flex: none;
+		width: 100%;
+	}
+
+	.showcase-lib-mobile,
+	.showcase-reader-mobile {
+		flex: none;
+		width: 100%;
+		max-width: 280px;
+		margin: 0 auto;
+	}
+}
+
 .feature-grid {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
