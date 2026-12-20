@@ -1,3 +1,82 @@
+var THEME_STORAGE_KEY = "novella-theme";
+
+function readSavedTheme() {
+	try {
+		var saved = localStorage.getItem(THEME_STORAGE_KEY);
+		if (saved === "latte" || saved === "mocha") {
+			return saved;
+		}
+	} catch (e) {}
+	return null;
+}
+
+function getSystemTheme() {
+	if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
+		return "latte";
+	}
+	return "mocha";
+}
+
+function getCurrentTheme() {
+	var current = document.documentElement.getAttribute("data-theme");
+	if (current === "latte" || current === "mocha") {
+		return current;
+	}
+	var saved = readSavedTheme();
+	if (saved) {
+		return saved;
+	}
+	return getSystemTheme();
+}
+
+function updateThemeToggle(theme) {
+	var toggle = document.getElementById("theme-toggle");
+	if (!toggle) {
+		return;
+	}
+	var isLight = theme === "latte";
+	var actionLabel = isLight ? "Switch to dark mode (Catppuccin Mocha)" : "Switch to light mode (Catppuccin Latte)";
+	toggle.setAttribute("aria-pressed", isLight ? "true" : "false");
+	toggle.setAttribute("aria-label", actionLabel);
+	toggle.setAttribute("title", actionLabel);
+}
+
+function applyTheme(theme, persist) {
+	document.documentElement.setAttribute("data-theme", theme);
+	if (persist) {
+		try {
+			localStorage.setItem(THEME_STORAGE_KEY, theme);
+		} catch (e) {}
+	}
+	updateThemeToggle(theme);
+}
+
+function initTheme() {
+	var toggle = document.getElementById("theme-toggle");
+	applyTheme(getCurrentTheme(), false);
+
+	if (toggle) {
+		toggle.addEventListener("click", function () {
+			var nextTheme = getCurrentTheme() === "latte" ? "mocha" : "latte";
+			applyTheme(nextTheme, true);
+		});
+	}
+
+	if (window.matchMedia) {
+		var mediaQuery = window.matchMedia("(prefers-color-scheme: light)");
+		var onSystemThemeChange = function () {
+			if (!readSavedTheme()) {
+				applyTheme(getSystemTheme(), false);
+			}
+		};
+		if (mediaQuery.addEventListener) {
+			mediaQuery.addEventListener("change", onSystemThemeChange);
+		} else if (mediaQuery.addListener) {
+			mediaQuery.addListener(onSystemThemeChange);
+		}
+	}
+}
+
 function setShowcaseTab(name) {
 	var tabs = document.querySelectorAll("[data-showcase-tab]");
 	var panes = document.querySelectorAll("[data-showcase-pane]");
@@ -55,6 +134,7 @@ function copyCode(button) {
 }
 
 function initSite() {
+	initTheme();
 	var showcaseTabs = document.querySelectorAll("[data-showcase-tab]");
 	var installTabs = document.querySelectorAll("[data-install-tab]");
 	var jumpLinks = document.querySelectorAll("[data-jump-install]");
